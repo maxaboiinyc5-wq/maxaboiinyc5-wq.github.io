@@ -270,15 +270,15 @@ function bubble(txt,cx,headY){
     +lines.map((l,i)=>`<text x="${bx+w/2}" y="${by+19+i*15}" text-anchor="middle" fill="#1d1d1d">${esc(l)}</text>`).join('')+'</g>';
 }
 
-const ending=()=>S.e>=3?'bully':S.h<72?'late':S.k>=2?'good':'man';
+const ending=()=>S.e>=3?'bully':S.h<66?'short':S.h<72?'late':S.k>=2?'good':'man';
 
 function draw(){
   const h=shown,p=cl((h-58)/14),x=150,top=G-h*K,done=S.i>=SC.length,sc=done?{bg:'hall',who:ending()==='bully'?'kid':'bullies'}:S.i<0?{bg:'hall',who:'bullies'}:SC[S.i];
   const end=done?ending():'';
-  const myMood=end==='bully'?'smirk':done?'smile':p<.3?'sad':p<.7?'flat':'smile';
+  const myMood=end==='bully'?'smirk':end==='short'?'sad':done?'smile':p<.3?'sad':p<.7?'flat':'smile';
   let s=BG[sc.bg]();
   const tall=h>=68;
-  const bm=done?(end==='good'||end==='man'?'smile':end==='late'?'flat':'shock'):tall?'shock':h>=64?'flat':'smirk';
+  const bm=done?(end==='good'||end==='man'?'smile':end==='late'?'flat':end==='short'?'smirk':'shock'):tall?'shock':h>=64?'flat':'smirk';
   let say=null;
   if(sc.who==='bullies'){
     s+=person({x:385,H:70*K,p:.68,shirt:'#2d2d33',shorts:'#55606e',mood:bm,hairC:'#1e1410'})+person({x:300,H:68*K,p:.62,shirt:'#c8372d',shorts:'#2a2f3a',mood:bm,hairC:'#6b4423'});
@@ -296,7 +296,7 @@ function draw(){
     s+=bubble(SC[S.i].say[1],cx,hy);
   }
   if(done){
-    const line={good:'Hey... sorry about freshman year, man.',man:'Hey man... want to sit with us at lunch?',late:'Okay, you got tall. Respect.',bully:'Please, just leave me alone.'}[end];
+    const line={good:'Hey... sorry about freshman year, man.',man:'Hey man... want to sit with us at lunch?',late:'Okay, you got tall. Respect.',short:'Still shorty, huh? Stay small, man.',bully:'Please, just leave me alone.'}[end];
     s+=bubble(line,end==='bully'?305:300,G-(end==='bully'?58:68)*K);
   }
   $('svg').innerHTML=s;
@@ -315,6 +315,7 @@ const ENDS={
  man:['Six feet. A man.','You walk into graduation 6′0″, with a full beard, chest hair and a voice that rattles the gym speakers. Tyler and Marcus wave you over to their table. You sit wherever you want.'],
  good:['Six feet, and a good one.','You’re 6′0″ and hairy, and that freshman now shows up to the 6:30 a.m. weight room because you told him to. At graduation, Tyler finds you and says sorry about freshman year. You believe him.'],
  late:['Late bloomer.','You finish senior year at HEIGHT, deeper-voiced and stubbly, and nobody calls you shorty anymore. But you backed down too many times. Play again, stand your ground, and reach 6′0″.'],
+ short:['Still shorty.','You graduate at HEIGHT. You hid, you snitched, you sat down red-faced, and you skipped the gym. Your body noticed. Tyler signs your yearbook “Stay short.” Play again and stand your ground this time.'],
  bully:['The new Tyler.','You made it to 6′0″, and somewhere along the way you turned into the guy you hated. The freshman eats lunch in the library now. Your old self would have hated you. Play again and see what a different choice does.']
 };
 
