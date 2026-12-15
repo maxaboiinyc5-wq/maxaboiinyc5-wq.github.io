@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Growth spurt</title>
-<meta name="claude:search" content="A story game with choices about growing up in high school. You start as a 4 foot 10 freshman teased by two bullies, then make choices across four years about sleep, food, exercise, shaving and how to handle the bullies, and your character grows taller, deeper-voiced and hairier toward 6 feet. Several endings depend on your choices. Illustrated scenes of a school hallway, bedroom, cafeteria, gym and summer outdoors, like a choose-your-own-adventure or visual novel.">
+<meta name="claude:search" content="A story game with choices about growing up in high school. You start as a 4 foot 10 freshman teased by two bullies, then make choices across four years about sleep, food, training and standing up to the bullies; manly choices raise your testosterone, and your character grows taller, deeper-voiced and hairier toward 6 feet. Several endings depend on your choices. Illustrated scenes of a school hallway, bedroom, cafeteria, gym and summer outdoors, like a choose-your-own-adventure or visual novel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Graduate&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +25,7 @@ header p{margin:6px 0 0;color:#cfe0f5}
 main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding-bottom:32px;align-items:start}
 @media(min-width:821px){.stage{position:sticky;top:12px}}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px) and (min-height:680px){.stage{position:sticky;top:0;z-index:2;margin-inline:calc(-1*max(3vw,16px));border-radius:0 0 18px 18px}.stage svg{max-height:42vh;width:auto;margin:auto}}
 .stage{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0004;background:#f3d46a}
 svg{display:block;width:100%;height:auto}
 .panel{background:var(--card);border-radius:18px;padding:20px clamp(16px,2.2vw,26px);box-shadow:0 10px 30px #0003}
@@ -69,7 +70,7 @@ ol{margin:6px 0 0;padding-left:20px;font-size:15px}
   <section class="panel">
     <div class="top">
       <b id="hv">4′10″</b>
-      <div><span class="lbl">Confidence</span><div class="meter"><i id="cm"></i></div></div>
+      <div><span class="lbl">Testosterone</span><div class="meter"><i id="cm"></i></div></div>
     </div>
     <div class="dots" id="dots"></div>
     <div class="txt" id="story"></div>
@@ -83,73 +84,73 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 // Each scene: chapter, title, background, who's in it, text, a line someone says, base growth, choices.
-// Choice: t = label, g = extra inches, c = confidence, k = kindness, e = meanness, r = result text
+// Choice: t = label, g = extra inches, c = testosterone, k = kindness, e = meanness, r = result text
 const SC=[
  {ch:'Freshman year · September',ti:'Top locker',bg:'hall',who:'bullies',base:.55,
   tx:'First week of high school. Of course you got a top locker. Tyler and Marcus from the wrestling team are leaning on the lockers on either side of you.',
   say:['Tyler','Need a ladder, shorty?'],
-  o:[{t:'Laugh it off: “I’m saving up for one.”',c:1,r:'Marcus snorts. Tyler doesn’t. Not a win, but not a loss.'},
-     {t:'Say nothing and stare at your shoes.',c:-1,r:'They high-five. You hear “shorty” four more times before lunch.'},
-     {t:'Ask the front office for a bottom locker.',c:0,r:'The secretary swaps it without a word. Small victory.'}]},
+  o:[{t:'Shut your locker, step up and look him dead in the eye: “Say it again.”',c:2,r:'He’s a foot taller, but you don’t blink. Tyler laughs it off, but he’s the one who walks away first. Marcus noticed.'},
+     {t:'Grin and fire back: “Nah, I just climb your mom.”',c:1,r:'Marcus loses it laughing. Tyler shoves your shoulder, but he’s smirking. You held your ground.'},
+     {t:'Go ask the front office for a bottom locker.',c:-1,r:'The secretary swaps it. Tyler watches you walk out of the office. “Running to mommy, shorty?”'}]},
  {ch:'Freshman year · October',ti:'1:40 a.m.',bg:'night',who:'',base:.55,
-  tx:'It’s 1:40 in the morning and you’re three hours into a game. School starts at 7:30.',
-  o:[{t:'Shut it off and go to sleep.',g:.8,r:'Your body does most of its growing during deep sleep. You wake up weirdly hungry.'},
-     {t:'Read until you drift off.',g:.6,c:1,r:'Twenty pages and you’re out. You feel sharper in class.'},
+  tx:'It’s 1:40 in the morning and you’re three hours into a game. Your alarm goes off at 6:00.',
+  o:[{t:'Shut it off and go to sleep.',g:.8,c:1,r:'Your body makes most of its testosterone and growth hormone while you sleep. You wake up hungry and ready.'},
+     {t:'Fifty push-ups, then bed.',g:.6,c:1,r:'Arms shaking, you’re out the second you hit the pillow.'},
      {t:'One more match.',g:0,c:-1,r:'One more becomes six. You fall asleep in biology and drool on your notes.'}]},
  {ch:'Freshman year · February',ti:'The lunch line',bg:'cafe',who:'',base:.55,
-  tx:'Lunch line. Pizza and fries, or the chicken, rice and a carton of milk that nobody ever picks.',
-  o:[{t:'Chicken, rice and milk.',g:.8,r:'Protein and calcium. Your body files it under “building materials.”'},
+  tx:'Lunch line. Pizza and fries, or the chicken, rice and a carton of milk that nobody ever picks. Tyler and Marcus sit at the table by the door.',
+  o:[{t:'Chicken, rice and two milks. Sit at the table next to theirs.',g:.8,c:1,r:'Protein, calcium and zero fear. They notice you didn’t sit in the corner.'},
      {t:'Pizza and fries again.',g:.2,r:'Delicious. Your body files it under “whatever.”'},
-     {t:'Skip lunch to avoid the bullies’ table.',g:0,c:-1,r:'You hide in the library. Your stomach growls all through math.'}]},
+     {t:'Skip lunch so you don’t have to walk past them.',g:0,c:-1,r:'You hide in the library. Your stomach growls all through math.'}]},
  {ch:'Summer after freshman year',ti:'Three free months',bg:'out',who:'',base:1.8,
-  tx:'No school until September. Your mom says you can do anything you want, as long as it isn’t nothing.',
-  o:[{t:'Join the summer swim program.',g:1,c:1,r:'Mornings in the pool, afternoons asleep. Your shoulders start to look different.'},
+  tx:'No school until September. Your dad says you can do anything you want, as long as it isn’t nothing.',
+  o:[{t:'Hit the pool every morning and run hills every night.',g:1,c:2,r:'By August your shoulders look different and your lungs feel twice as big.'},
      {t:'Mow lawns around the neighborhood.',g:.7,c:1,r:'Sun, sweat and $340. You eat like a horse.'},
-     {t:'Stay on the couch.',g:.2,r:'You beat four games. Your legs forget what stairs are.'}]},
+     {t:'Stay on the couch.',g:.2,c:-1,r:'You beat four games. Your legs forget what stairs are.'}]},
  {ch:'Sophomore year · September',ti:'The crack',bg:'hall',who:'bullies',base:.55,
   tx:'Your English teacher asks you to read out loud. Halfway through, your voice cracks so hard a window seems to rattle.',
   say:['Tyler','Did a door just squeak?'],
-  o:[{t:'Do the crack again, on purpose.',c:2,r:'The class laughs with you this time. Even Marcus cracks a smile.'},
-     {t:'Turn red and sit down.',c:-1,r:'You stare at the clock for the rest of the period.'},
-     {t:'“At least mine’s changing. Yours quit in sixth grade.”',c:1,e:1,r:'Oof. Tyler’s ears go red. He’ll remember that.'}]},
+  o:[{t:'Don’t even look up. Keep reading, cracks and all.',c:2,r:'You finish the whole page like nothing happened. Nobody laughs after the first second.'},
+     {t:'Look right at Tyler: “Least it’s dropping. What’s your excuse?”',c:1,r:'The class goes “ooooh.” Tyler’s ears go red. He doesn’t have a comeback.'},
+     {t:'Turn red and sit down.',c:-1,r:'You stare at the clock for the rest of the period.'}]},
  {ch:'Sophomore year · November',ti:'The weight room',bg:'gym',who:'',base:.55,
-  tx:'Coach Reyes catches you looking into the weight room. “Beginners meet at 6:30 a.m. Plenty of guys your size. Doesn’t matter where you start.”',
-  o:[{t:'Show up at 6:30 with an empty bar.',g:.8,c:2,r:'Perfect form, light weight. Coach nods. Next week you add five pounds.'},
-     {t:'Try to lift what the seniors lift.',g:.3,c:-1,r:'You tweak your back. Coach puts you on push-ups for a month.'},
-     {t:'Not for you.',g:0,r:'You walk past the weight room every day for the rest of the year.'}]},
+  tx:'Coach Reyes catches you looking into the weight room. “Beginners meet at 6:30 a.m. Doesn’t matter where you start. Matters if you show up.”',
+  o:[{t:'Show up at 6:30 every day. No excuses.',g:.8,c:2,r:'Empty bar, perfect form. Coach nods. Next week you add five pounds, and you never miss a day.'},
+     {t:'Try to lift what the seniors lift.',g:.3,r:'You tweak your back. Coach puts you on push-ups for a month. At least you showed up.'},
+     {t:'Not for you.',g:0,c:-1,r:'You walk past the weight room every day for the rest of the year.'}]},
  {ch:'Sophomore year · April',ti:'Keep-away',bg:'hall',who:'bullies',base:.55,
   tx:'Marcus grabs your backpack and holds it over his head. It’s about a foot above your best jump.',
   say:['Marcus','Come get it, little man.'],
-  o:[{t:'Tell a teacher.',c:1,r:'Detention for both of them. They glare, but they leave you alone for a while.'},
-     {t:'Shrug and walk away.',c:1,r:'With no reaction to enjoy, they get bored and drop it by your locker.'},
-     {t:'Keep jumping for it.',c:-1,r:'You miss three times. The bell saves you.'}]},
+  o:[{t:'Grab his wrist, yank it down and take your bag. “Don’t touch my stuff.”',c:2,r:'He wasn’t expecting that. He lets go. Your heart’s pounding, but you walk away slow.'},
+     {t:'Fold your arms and stare him down until he gets bored.',c:1,r:'Thirty long seconds. He drops it at your feet and mutters something. You won.'},
+     {t:'Go find a teacher.',c:-1,r:'They get detention, and you get a new nickname: “Snitch.”'}]},
  {ch:'Summer after sophomore year',ti:'Pants become shorts',bg:'night',who:'',base:1.8,
   tx:'Something is happening. Your jeans end above your ankles. Your knees ache at night. Your feet are suddenly enormous.',
-  o:[{t:'Eat everything healthy in sight.',g:1,r:'Second dinner becomes a lifestyle. The fridge never stands a chance.'},
-     {t:'Sleep ten hours a night.',g:1,r:'Your mom checks if you’re alive. You are. You’re just growing.'},
-     {t:'Panic and search your symptoms online.',g:.6,c:-1,r:'“Growing pains.” Totally normal. You go back to bed relieved.'}]},
+  o:[{t:'Eat like a man: steak, eggs, rice, milk.',g:1,c:1,r:'Second dinner becomes a lifestyle. The fridge never stands a chance.'},
+     {t:'Train hard, then sleep ten hours.',g:1,c:1,r:'Your dad checks if you’re alive. You are. You’re just growing.'},
+     {t:'Complain about your knees.',g:.6,c:-1,r:'“Growing pains,” your dad says. “Walk it off.” He’s right.'}]},
  {ch:'Junior year · September',ti:'The razor',bg:'hall',who:'',base:.55,
   tx:'There’s a shadow on your upper lip. It isn’t dirt. You’ve checked three times.',
-  o:[{t:'Ask your older cousin to teach you to shave.',c:1,r:'Warm water, shave with the grain, rinse. You only nick yourself once.'},
-     {t:'Grow the mustache out.',c:1,r:'Bold. Two seniors nod at you in the hallway.'},
-     {t:'Shave it dry with a random razor.',c:-1,r:'You look like you lost a fight with a cat.'}]},
+  o:[{t:'Grow it out. Let them see it.',c:2,r:'Bold. Two seniors nod at you in the hallway. One calls you “bro.”'},
+     {t:'Ask your dad to teach you to shave.',c:1,r:'Hot water, shave with the grain, rinse. You only nick yourself once, and he’s weirdly proud.'},
+     {t:'Hide it with your hand all day.',c:-1,r:'You look like you’re thinking really hard about something. All day.'}]},
  {ch:'Junior year · January',ti:'Tryouts',bg:'gym',who:'tyler',base:.55,
   tx:'Wrestling tryouts. Coach Reyes looks at his clipboard and puts you in a practice match. Against Tyler.',
   say:['Tyler','This’ll be quick.'],
-  o:[{t:'Wrestle him clean.',c:2,r:s=>s.h>=66?'You take him down in the second period. He shakes your hand. Barely.':'He pins you, but it takes him the whole match. Coach writes your name on the roster.'},
-     {t:'Wrestle dirty to win.',e:2,r:'You win, but the ref warns you twice and the team looks at you differently.'},
+  o:[{t:'Shake his hand, then go to war. Clean.',c:2,r:s=>s.h>=66?'You take him down in the second period and pin him in the third. He shakes your hand. This time he means it.':'He pins you, but it takes him the whole match and he’s gasping. Coach writes your name on the roster.'},
+     {t:'Wrestle dirty to win.',e:2,r:'You win, but the ref warns you twice and the team looks at you differently. That wasn’t a man’s win.'},
      {t:'Fake an injury.',c:-2,r:'You limp off the mat. Coach Reyes isn’t fooled.'}]},
  {ch:'Summer after junior year',ti:'Hardware store',bg:'out',who:'',base:1.8,
   tx:'You get a summer job at the hardware store. They need someone at the register and someone to load bags of concrete.',
-  o:[{t:'Take every heavy shift.',g:.8,c:1,r:'Sixty-pound bags all summer. Customers start calling you “sir.”'},
+  o:[{t:'Take every heavy shift.',g:.8,c:2,r:'Sixty-pound bags all summer. Customers start calling you “sir.”'},
      {t:'Work the register.',g:.4,r:'Air conditioning and free popcorn. You get very good at making change.'},
      {t:'Quit after a week.',g:.2,c:-1,r:'You spend the rest of the summer explaining why you quit.'}]},
  {ch:'Senior year · September',ti:'The other side',bg:'hall',who:'kid',base:.55,
   tx:'First day of senior year. Down the hall, a few guys are shoving a tiny freshman into the lockers, maybe 4′10″. Tyler is with them, laughing. Then he sees you, and stops.',
   say:['Freshman','Can you just give it back?'],
-  o:[{t:'Step in. “Knock it off.”',k:2,c:1,r:'Nobody argues. The freshman picks up his books and mumbles thanks.'},
+  o:[{t:'Walk over and stand between them and the kid. “Knock it off.”',k:2,c:2,r:'Nobody argues. The freshman picks up his books and mumbles thanks. You tell him the weight room opens at 6:30.'},
      {t:'Join in. It’s your turn now.',e:3,r:'For a second it feels good. Then you see the kid’s face. You know that face.'},
-     {t:'Keep walking.',r:'Not your problem. You tell yourself that all day.'}]}
+     {t:'Keep walking.',c:-1,r:'Not your problem. You tell yourself that all day.'}]}
 ];
 const MS=[[59,'grew an inch'],[60.5,'voice cracking'],[61.5,'peach fuzz'],[62.5,'feet two sizes bigger'],[63.5,'armpit hair'],[65,'voice dropped'],[66.5,'stubble'],[67.5,'broad shoulders'],[68,'eye level with the bullies'],[69.5,'chest hair'],[71,'full beard'],[72,'six feet']];
 
@@ -313,7 +314,7 @@ function grow(from,to){
 const ENDS={
  man:['Six feet. A man.','You walk into graduation 6′0″, with a full beard, chest hair and a voice that rattles the gym speakers. Tyler and Marcus wave you over to their table. You sit wherever you want.'],
  good:['Six feet, and a good one.','You’re 6′0″ and hairy, and that freshman now shows up to the 6:30 a.m. weight room because you told him to. At graduation, Tyler finds you and says sorry about freshman year. You believe him.'],
- late:['Late bloomer.','You finish senior year at HEIGHT, deeper-voiced and stubbly, and nobody calls you shorty anymore. Plenty of guys keep growing into college, and you’re eating, sleeping and lifting like one of them. Try again to reach 6′0″.'],
+ late:['Late bloomer.','You finish senior year at HEIGHT, deeper-voiced and stubbly, and nobody calls you shorty anymore. But you backed down too many times. Play again, stand your ground, and reach 6′0″.'],
  bully:['The new Tyler.','You made it to 6′0″, and somewhere along the way you turned into the guy you hated. The freshman eats lunch in the library now. Your old self would have hated you. Play again and see what a different choice does.']
 };
 
@@ -322,7 +323,7 @@ function render(){
   $('dots').innerHTML=SC.map((_,i)=>`<i class="${i<S.i||(i===S.i&&S.pick!=null)||S.i>=SC.length?'on':''}"></i>`).join('');
   let h='';
   if(S.i<0){
-    h=`<p class="chap">Before the first bell</p><h2>4′10″ and fourteen</h2><p>You’re the shortest kid in the freshman class. Your voice hasn’t dropped, your face is smooth as an egg, and Tyler and Marcus have already given you a nickname.</p><p>You have four years. Make the right choices about sleep, food, training and how you handle the bullies, and you might walk out of high school a 6′0″, hairy, deep-voiced man.</p><button class="go" id="go" type="button">Start freshman year</button>`;
+    h=`<p class="chap">Before the first bell</p><h2>4′10″ and fourteen</h2><p>You’re the shortest kid in the freshman class. Your voice hasn’t dropped, your face is smooth as an egg, and Tyler and Marcus have already given you a nickname.</p><p>You have four years. Testosterone drives your growth. Train, eat, sleep and stand up to the bullies like a man and it climbs. Back down and it drops. Do it right and you walk out of high school a 6′0″, hairy, deep-voiced man.</p><button class="go" id="go" type="button">Start freshman year</button>`;
   }else if(S.i>=SC.length){
     const e=ending(),[t,b]=ENDS[e];
     h=`<p class="chap">Graduation · Final height ${fmtH(S.h)}</p><h2>${t}</h2><p>${b.replace('HEIGHT',fmtH(S.h))}</p><p class="lbl">Your four years</p><ol>${S.trail.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button class="go" id="again" type="button">Play again</button><p class="note">Just a game. Real growth comes from genes, sleep and food, and everyone grows on their own schedule.</p>`;
@@ -334,7 +335,7 @@ function render(){
       h+=`<div class="ch">${sc.o.map((o,j)=>`<button type="button" data-j="${j}">${o.t}</button>`).join('')}</div>`;
     }else{
       const r=S.res;
-      h+=`<div class="res"><p><b>${esc(sc.o[S.pick].t)}</b></p><p>${esc(r.txt)}</p><div class="chips"><span class="up">+${r.gain.toFixed(1)} in</span>${r.dc?`<span>${r.dc>0?'+':''}${r.dc} confidence</span>`:''}${r.ms.map(m=>`<span class="up">${m}</span>`).join('')}</div></div><button class="go" id="next" type="button">${S.i===SC.length-1?'Graduation':'Continue'}</button>`;
+      h+=`<div class="res"><p><b>${esc(sc.o[S.pick].t)}</b></p><p>${esc(r.txt)}</p><div class="chips"><span class="up">+${r.gain.toFixed(1)} in</span>${r.dc?`<span>${r.dc>0?'+':''}${r.dc} testosterone</span>`:''}${r.ms.map(m=>`<span class="up">${m}</span>`).join('')}</div></div><button class="go" id="next" type="button">${S.i===SC.length-1?'Graduation':'Continue'}</button>`;
     }
   }
   $('story').innerHTML=h;
@@ -343,9 +344,9 @@ function render(){
 
 function choose(j){
   const sc=SC[S.i],o=sc.o[j],from=S.h;
-  const gain=Math.min(72-S.h,sc.base+(o.g||0));
-  S.h=Math.min(72,S.h+sc.base+(o.g||0));
-  const c0=S.c;S.c=cl(S.c+(o.c||0),0,10);S.k+=o.k||0;S.e+=o.e||0;
+  const c0=S.c;S.c=cl(S.c+(o.c||0),0,10);
+  const raw=sc.base*(.5+S.c*.08)+(o.g||0),gain=Math.min(72-S.h,raw);
+  S.h=Math.min(72,S.h+raw);S.k+=o.k||0;S.e+=o.e||0;
   const ms=MS.filter(([a])=>from<a&&S.h>=a).map(m=>m[1]);
   S.res={txt:typeof o.r==='function'?o.r(S):o.r,gain:Math.max(0,gain),dc:S.c-c0,ms};
   S.pick=j;S.trail.push(`${sc.ti}: ${o.t.replace(/[“”]/g,'')}`);
