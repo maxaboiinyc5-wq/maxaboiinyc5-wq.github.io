@@ -21,6 +21,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .chip{background:var(--deep2);border-radius:12px;padding:4px 11px;display:flex;flex-direction:column;line-height:1.1}
 .chip b{font-size:17px;font-weight:600}.chip span{font-size:12px;opacity:.75}
 .chip.money b{color:var(--sun)}
+.chip.stage{background:var(--sun);color:var(--deep)}.chip.stage span{opacity:.85}
 #speed{margin-left:auto;display:flex;gap:4px;background:var(--deep2);border-radius:12px;padding:3px}
 #speed button{min-width:40px;height:38px;border-radius:9px;font-weight:600;font-size:14px}
 #speed button.on{background:var(--sun);color:var(--deep)}
@@ -80,13 +81,14 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .gl div{background:#fff;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px;font-size:15px}
 .gl div.done{opacity:.55;text-decoration:line-through}
 .gl div.cur{outline:2px solid var(--ok)}
-@media(max-width:620px){#top h1{font-size:17px}#top h1 small{display:none}.chip{padding:3px 8px}.chip b{font-size:15px}.chip span{font-size:11px}#speed button{min-width:34px}}
+@media(max-width:620px){#top h1{font-size:17px}.chip{padding:3px 8px}.chip b{font-size:15px}.chip span{font-size:11px}#speed button{min-width:34px}}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div id="top">
-  <h1>Pocket Mayor <small id="rank">Settlement</small></h1>
+  <h1>Pocket Mayor</h1>
+  <div class="chip stage"><b id="rank">Settlement</b><span id="next">stage</span></div>
   <div class="chip money"><b id="money">$0</b><span id="net">+$0/day</span></div>
   <div class="chip"><b id="pop">0</b><span>residents</span></div>
   <div class="chip"><b id="happy">0%</b><span>happiness</span></div>
@@ -149,7 +151,7 @@ const B = {
   stadium:  {name:'Stadium', cost:9000, br:['tourism',1], tour:110, fx:[['fun',10,8]], pw:6, up:15},
   monument: {name:'Grand monument', cost:20000, br:['tourism',2], tour:300, fx:[['pride',20,11]], noRoad:true},
 };
-const RANKS = [[0,'Settlement',0],[40,'Hamlet',150],[150,'Village',400],[500,'Town',1200],[1500,'City',4000],[4000,'Big city',10000],[10000,'Metropolis',30000]];
+const RANKS = [[0,'Settlement',0],[40,'Neighborhood',150],[150,'Village',400],[500,'Town',1200],[1500,'City',4000],[4000,'Big city',10000],[10000,'Metropolis',30000]];
 const GOALS = [
   ['Build 4 road tiles', s=>count('road')>=4, 50],
   ['Build 2 houses next to a road', s=>count('house',1)>=2, 100],
@@ -158,7 +160,7 @@ const GOALS = [
   ['Build a shop', s=>count('shop',1)>=1, 150],
   ['Buy a new plot of land', s=>ownedCount()>=2, 150],
   ['Buy Parks & Culture and build a park', s=>count('park')>=1, 150],
-  ['Reach 40 residents (Hamlet)', s=>s.pop>=40, 200],
+  ['Reach 40 residents (Neighborhood)', s=>s.pop>=40, 200],
   ['Buy the Education branch', s=>s.br.education>=1, 250],
   ['Build a school', s=>count('school',1)>=1, 300],
   ['Reach 150 residents (Village)', s=>s.pop>=150, 400],
@@ -483,6 +485,7 @@ function hud(){
   $('jobs').textContent=S.jobs.toLocaleString();
   $('day').textContent=S.day.toLocaleString();
   $('rank').textContent=RANKS[S.rank][1];
+  const nx=RANKS[S.rank+1];$('next').textContent=nx?`Next: ${nx[1]} at ${nx[0].toLocaleString()}`:'Top stage!';
   const g=GOALS[S.goal];
   $('goal').innerHTML=g?`<b>Goal ${S.goal+1} of ${GOALS.length} · reward ${fmt(g[2])}</b><div>${g[0]}</div>`:'<b>All goals done</b><div>You built a metropolis, Mayor!</div>';
   $('advice').textContent=advice();
